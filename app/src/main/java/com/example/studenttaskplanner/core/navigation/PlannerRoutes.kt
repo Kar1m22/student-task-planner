@@ -5,6 +5,8 @@ object PlannerDestination {
     const val TASK_FORM = "task_form"
     const val TASK_DETAILS = "task_details"
 
+    const val AGENT = "agent"
+
     const val TASK_ID_ARGUMENT = "taskId"
 
     const val TASK_FORM_EDIT =

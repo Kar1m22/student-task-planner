@@ -17,11 +17,11 @@ class GeminiApiClient(
     companion object {
         private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
-        const val MODEL = "gemini-3.8-flash"
-
+        const val MODEL = "gemini-3.5-flash-lite"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
     }
+
     suspend fun createInteraction(
         requestBody: JSONObject
     ): JSONObject = withContext(Dispatchers.IO) {
