@@ -13,6 +13,7 @@ navigation = "2.10.1"
 room = "2.8.5"
 ksp = "2.2.10-2.0.2"
 desugarJdkLibs = "2.0.3"
+okhttp = "4.12.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -37,6 +38,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 androidx-compose-ui-viewbinding = { group = "androidx.compose.ui", name = "ui-viewbinding" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
