@@ -18,6 +18,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 
 data class AgentUiState(
     val isLoading: Boolean = false,
@@ -79,7 +82,15 @@ class AgentViewModel(
         // First request: send the student's message to Gemini.
         val requestBody = JSONObject()
             .put("model", GeminiApiClient.MODEL)
-            .put("input", message)
+            .put(
+                "input",
+                """
+                ${getCurrentDateTimeContext()}
+                 Student's message:
+                 $message
+                """.trimIndent()
+            )
+
             .put("tools", AgentToolDefinitions.asJsonArray())
 
         previousInteractionId?.let {
@@ -198,6 +209,29 @@ class AgentViewModel(
         return response.toString().ifBlank {
             interaction.optString("output_text")
         }
+    }
+
+    private fun getCurrentDateTimeContext(): String {
+        val currentDateTime = ZonedDateTime.now(ZoneId.systemDefault())
+
+        val formattedDateTime = currentDateTime.format(
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME
+        )
+
+        val timeZone = ZoneId.systemDefault().id
+
+        return """
+        Current date and time: $formattedDateTime
+        Timezone: $timeZone
+
+        Date and time instructions:
+        - Use this date and time as the reference for today.
+        - Interpret today, tomorrow, and next week relative to this date.
+        - When creating tasks, convert the requested due date and time
+          into ISO 8601 format with the correct timezone offset.
+        - Preserve the exact time requested by the user.
+        - Do not guess or invent a different date or time.
+    """.trimIndent()
     }
 
     companion object {

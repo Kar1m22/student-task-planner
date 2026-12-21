@@ -9,6 +9,7 @@ import androidx.navigation.navArgument
 import com.example.studenttaskplanner.ui.taskdetails.TaskDetailsScreen
 import com.example.studenttaskplanner.ui.taskform.TaskFormScreen
 import com.example.studenttaskplanner.ui.tasklist.TaskListScreen
+import com.example.studenttaskplanner.ui.assistant.AgentScreen
 
 
 @Composable
@@ -29,6 +30,17 @@ fun PlannerNavHost() {
                     navController.navigate(
                         "${PlannerDestination.TASK_DETAILS}/$taskId"
                     )
+                },
+                onOpenAgent = {
+                    navController.navigate(PlannerDestination.AGENT)
+                }
+            )
+        }
+
+        composable(PlannerDestination.AGENT) {
+            AgentScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }

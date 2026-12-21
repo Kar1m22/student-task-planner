@@ -31,7 +31,8 @@ import com.example.studenttaskplanner.core.components.TaskCard
 @Composable
 fun TaskListScreen(
     onAddTask: () -> Unit,
-    onTaskClick: (Long) -> Unit
+    onTaskClick: (Long) -> Unit,
+    onOpenAgent: () -> Unit
 ) {
     val application = LocalContext.current.applicationContext
             as PlannerApplication
@@ -72,13 +73,20 @@ fun TaskListScreen(
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
-
             Text(
                 text = "A little progress, every day.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = onOpenAgent,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("AI Assistant")
+            }
 
             Spacer(modifier = Modifier.height(28.dp))
 
