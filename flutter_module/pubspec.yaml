@@ -84,5 +84,5 @@ flutter:
   # identifiers, which may be completely independent or the same as these.
   module:
     androidX: true
-    androidPackage: com.example.studenttaskplanner.flutter_module
-    iosBundleIdentifier: com.example.studenttaskplanner.flutterModule
+    androidPackage: com.example.flutter_module
+    iosBundleIdentifier: com.example.flutterModule
